@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chippy readme</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111318%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../home.css?v=5891232cf1bfc273f6b6dc65900272950cde553a">
+  <script src="../../shell/bar.js?v=5891232cf1bfc273f6b6dc65900272950cde553a" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="readme-nav">
+      <a href="../../">← All websites</a>
+      <a class="visit" href="../../chippy/">Visit Chippy</a>
+    </nav>
+    <article class="readme">
+<h1>Chippy</h1>
+<p>A classic-style tile puzzle maze, built for playing and making levels:
+upload <code>.dat</code> level packs (your own or your friends&#39;, in the format the
+classic tile-maze games and their fan-made packs use), and make your own in
+the level editor.</p>
+<p>A tile-by-tile puzzle maze game. You&#39;re <strong>Chippy</strong>, a cartoon person you can
+make your own (under &quot;Your character&quot; on the level list, or in the app&#39;s
+settings: male, female or androgynous, and six skin shades).
+In each level, collect every <strong>chip</strong>. That opens the <strong>gate</strong>, and
+behind it is the <strong>portal</strong> out. In the way: locked doors, water, fire,
+ice, conveyor belts, bombs, and things that move.</p>
+<p>Chippy has no levels of its own: it&#39;s a place to play level packs and to
+make them. Open <strong>Uploaded</strong> and add a <code>.dat</code> pack (yours, a friend&#39;s, or one
+of the classic fan-made packs), or open <strong>✎ Make levels</strong> to build your own
+and play them straight away. In a pack, levels open one at a time as you clear
+them (or tick &quot;Unlock every level&quot; to skip ahead), and each level&#39;s password is
+shown on its card.</p>
+<h2>Playing</h2>
+<ul>
+<li><strong>Move:</strong> arrow keys or WASD. Hold a direction to keep walking. Hold a
+second key across it (down, then left) to go that way only where the first
+way is blocked, like a diagonal on the joystick. On a phone,
+swipe on the board or use the on-screen pad.</li>
+<li><strong>Undo:</strong> Z (or Backspace, or the Undo button) takes back your last step,
+even the one that killed you.</li>
+<li><strong>Restart:</strong> R. <strong>Pause:</strong> P, or the Pause button. <strong>Mute:</strong> M, or the
+Sound button.
+<strong>Back to the levels:</strong> Esc, or &quot;Levels&quot; when a level ends or is paused.
+Switching to another tab or app pauses a level in progress.</li>
+<li><strong>Copy level</strong> (the button, or in the app&#39;s settings): copies the level and your moves so far as text, to
+paste into a message (to show someone a level you&#39;re stuck on, or one
+you think can&#39;t be done).</li>
+</ul>
+<p>The board shows 9 tiles across and down, and follows Chippy around bigger
+levels. Beside it (or under it, on a phone) are three red LED counters: the
+level&#39;s number, the time (counting down on a timed level, and blinking in its
+last 15 seconds) and the chips left. Below them is your inventory, eight slots
+with the four keys on the top row and the four kinds of boots on the bottom
+one, and the hint box, which shows what&#39;s new in a level before you start and
+any hint you stand on.</p>
+<h3>The look</h3>
+<p>Chippy is drawn in its <strong>Bevel</strong> look: grey windows with a blue title bar,
+raised buttons that sink when you press them, and a board of light floor tiles
+and raised walls, with water, fire and ice filling their squares edge to edge,
+like a desktop game from the early &#39;90s. Every picture is Chippy&#39;s own,
+drawn for it. It&#39;s the first of several looks; you&#39;ll be able to choose
+between them once there are more.</p>
+<p>The clock (and every monster) waits until your first move, so take your
+time looking at a level before you start.</p>
+<h2>What&#39;s what</h2>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chip</td>
+<td>Collect them all (or as many as the level says). The gate opens when none are left.</td>
+</tr>
+<tr>
+<td>Gate and portal</td>
+<td>Walk through the opened gate and into the portal to finish.</td>
+</tr>
+<tr>
+<td>Hint</td>
+<td>Stand on it to read a tip.</td>
+</tr>
+<tr>
+<td>Keys and doors</td>
+<td>A key opens one door of its color and is used up; a green key opens any number of green doors, and wears a little star in your inventory to remind you. Keys aren&#39;t always on your way: some have to be fetched.</td>
+</tr>
+<tr>
+<td>Water and flippers</td>
+<td>Water drowns you, unless you&#39;re wearing flippers. Monsters drown in it too. A crate pushed in sinks and leaves mud you can walk on.</td>
+</tr>
+<tr>
+<td>Fire and fire boots</td>
+<td>Fire burns you, unless you have fire boots. It burns monsters too, apart from crawlers and wanderers, which keep out of it.</td>
+</tr>
+<tr>
+<td>Ice and ice skates</td>
+<td>You slide until you reach solid ground, and bounce back off walls. Ice skates let you walk on ice.</td>
+</tr>
+<tr>
+<td>Ice corner</td>
+<td>Ice with a curved wall across one corner: slide in through an open side and it turns you out through the other. From its walled sides it&#39;s a wall.</td>
+</tr>
+<tr>
+<td>Conveyors and mag boots</td>
+<td>Conveyors carry you along, fast. You can step off to either side, but not stop or walk back along one. Mag boots let you walk on them.</td>
+</tr>
+<tr>
+<td>Random conveyor</td>
+<td>A conveyor that pushes a different way each time.</td>
+</tr>
+<tr>
+<td>Crate</td>
+<td>Push it. Crates slide on ice and ride conveyors, sink in water as mud, set off bombs safely and press buttons.</td>
+</tr>
+<tr>
+<td>Bomb</td>
+<td>Goes off when anything touches it.</td>
+</tr>
+<tr>
+<td>Gravel</td>
+<td>You can walk on it; monsters won&#39;t.</td>
+</tr>
+<tr>
+<td>Button and toggle walls</td>
+<td>A green button flips every toggle wall between shut and open.</td>
+</tr>
+<tr>
+<td>Trap and brown button</td>
+<td>A trap holds whatever goes in, you included, until something stands on its brown button.</td>
+</tr>
+<tr>
+<td>Cloner and red button</td>
+<td>A red button makes a copy of the crate or monster in its cloner.</td>
+</tr>
+<tr>
+<td>Teleporter</td>
+<td>Sends you to the teleporter before it (in reading order, round from the first to the last) and pushes you out the other side.</td>
+</tr>
+<tr>
+<td>Thief</td>
+<td>Takes all your gear (flippers, fire boots, ice skates, mag boots), but not your keys.</td>
+</tr>
+<tr>
+<td>Thin wall</td>
+<td>A wall along one edge of a tile.</td>
+</tr>
+<tr>
+<td>Pop-up wall</td>
+<td>You can cross it once: it turns to wall behind you.</td>
+</tr>
+<tr>
+<td>Blue wall</td>
+<td>Some are real and some are fake, and they look the same. Walk into one to find out.</td>
+</tr>
+<tr>
+<td>Invisible wall</td>
+<td>A wall you can&#39;t see. Some show themselves when you bump into them.</td>
+</tr>
+<tr>
+<td>Roller</td>
+<td>Rolls back and forth in a straight line.</td>
+</tr>
+<tr>
+<td>Crawler and creeper</td>
+<td>Crawl along with a wall on their left (crawler) or right (creeper).</td>
+</tr>
+<tr>
+<td>Hunter</td>
+<td>Comes straight for you at half your speed.</td>
+</tr>
+<tr>
+<td>Tank and blue button</td>
+<td>A tank drives straight on and stops when blocked. A blue button turns every tank round.</td>
+</tr>
+<tr>
+<td>Flare</td>
+<td>Goes straight and turns right when blocked. Lives in fire as well as on floor.</td>
+</tr>
+<tr>
+<td>Skimmer</td>
+<td>Goes straight and turns left when blocked. Lives on water as well as on floor.</td>
+</tr>
+<tr>
+<td>Wanderer</td>
+<td>Goes straight, and turns a random way when blocked.</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>Oozes a random way each move, at half your speed.</td>
+</tr>
+</tbody></table>
+<p>Monsters keep to floor and the things on it (buttons, traps, teleporters,
+ice, conveyors, keys and hints, which they walk over and leave where they
+are). Walking into water drowns them and fire burns them, apart from flares
+in fire and skimmers on water. Mud, gravel and boots are walls to them, and
+so are other monsters. Touching any monster ends the run.</p>
+<p>As in the classic games, everything moves to a shared beat: you and the
+monsters step together (the slow ones every other beat), while ice and
+conveyors carry things along twice as fast. A tank that runs into something
+stops until a blue button turns it round. Blobs, walkers and random
+conveyors go a different way each time you start a level. In a level pack,
+only the monsters on the level&#39;s monster list move, in that order; any
+others stand still.</p>
+<p>Your best time and move count for each level are kept in this browser.</p>
+<h2>Level packs and the editor</h2>
+<p>Level packs are <code>.dat</code> files, the format the classic tile-maze games and
+their fan-made packs use, and every level plays by the classic rules (ice
+slides you at twice walking speed, teleporters send you back to the one
+before, and so on).</p>
+<ul>
+<li><strong>To play a pack</strong>, open the <strong>Uploaded</strong> tab and choose a <code>.dat</code> file.
+Its levels appear in the tab, in the file&#39;s order, kept in this browser
+(the same file added again keeps its progress). A level with something
+odd in it (two Chips, no exit) is still played,
+as near as Chippy can, and marked <strong>⚠ Odd level</strong>, saying what&#39;s odd.</li>
+<li><strong>To make levels</strong>, open <strong>✎ Make levels</strong>. Paint tiles, things and
+monsters onto the board, set which way things face, hide a tile under
+another, then try the level, ask whether it can be won, and download your
+levels as a <code>.dat</code> pack to share. The <strong>Stands still</strong> tool takes a
+monster off the level&#39;s monster list, so it doesn&#39;t move (every monster
+is on the list unless you take it off). Your work in progress is kept in this
+browser, and you can open a <code>.dat</code> file to edit it.</li>
+</ul>
+<p>Packs made here should open in other <code>.dat</code> players, and theirs open here.
+Chippy&#39;s own names are used throughout: a fireball is a flare here, a
+glider a skimmer, and so on. Classic rules are close to the classic games,
+not exact: monsters, for instance, move on their own clock rather than in
+lockstep, and a few rare cases (stacked monsters) aren&#39;t supported.</p>
+<h2>Inspiration</h2>
+<p>Chippy is an original game, with its own characters and art. Its kind of
+puzzle comes from the tile-based maze games of the late &#39;80s and early &#39;90s,
+and it plays the level packs made for them.</p>
+
+    </article>
+  </main>
+</body>
+</html>

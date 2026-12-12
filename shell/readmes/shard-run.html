@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shard Run readme</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111318%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../home.css?v=5891232cf1bfc273f6b6dc65900272950cde553a">
+  <script src="../../shell/bar.js?v=5891232cf1bfc273f6b6dc65900272950cde553a" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="readme-nav">
+      <a href="../../">← All websites</a>
+      <a class="visit" href="../../shard-run/">Visit Shard Run</a>
+    </nav>
+    <article class="readme">
+<h1>Shard Run</h1>
+<p>A tile-by-tile puzzle maze game. You&#39;re <strong>Pip</strong>, a little courier robot.
+In each level, collect every <strong>shard</strong>. That opens the <strong>gate</strong>, and
+behind it is the <strong>portal</strong> out. In the way: locked doors, water, fire,
+ice, conveyor belts, bombs, and things that move.</p>
+<p>The levels come in <strong>sets</strong>, picked with the tabs at the top of the level
+list: <strong>Alpha</strong>, <strong>Beta</strong>, <strong>Gamma</strong> and <strong>Uploaded</strong> (level packs you&#39;ve
+added yourself). Each set opens at its first level, and levels open one at a
+time as you clear them (or tick &quot;Unlock every level&quot; to skip ahead). When a
+level has something new in it, the game shows you what it is before you
+start.</p>
+<ul>
+<li><strong>Alpha</strong> has two campaigns. <strong>Training</strong> has 243 levels in 13 chapters:
+three levels of the basics, then a chapter of 20 for each new thing (10 on
+its own, from gentle to hard, then 10 mixing it with everything before).
+<strong>Expert</strong> has 22 much harder levels using everything Training taught.</li>
+<li><strong>Beta</strong> was made from a study of how classic level packs teach: a lesson
+for each family of things, then one idea per level, then harder ideas.</li>
+<li><strong>Gamma</strong> follows on from Beta with everything else the classic packs
+have: gravel, traps, cloners, thin walls, pop-up walls, blue and invisible
+walls, random conveyors, tanks and five more monsters.</li>
+<li><strong>Uploaded</strong> holds level packs you add (see &quot;Level packs and the editor&quot;).</li>
+</ul>
+<h2>Playing</h2>
+<ul>
+<li><strong>Move:</strong> arrow keys or WASD. Hold a direction to keep walking. Hold a
+second key across it (down, then left) to go that way only where the first
+way is blocked, like a diagonal on the joystick. On a phone,
+swipe on the board or use the on-screen pad.</li>
+<li><strong>Undo:</strong> Z (or Backspace, or the ↶ button) takes back your last step,
+even the one that killed you.</li>
+<li><strong>Restart:</strong> R. <strong>Pause:</strong> P, or the ⏸ button by the clock. <strong>Mute:</strong> M.
+<strong>Back to the levels:</strong> Esc, or &quot;Levels&quot; when a level ends or is paused.
+Switching to another tab or app pauses a level in progress.</li>
+<li><strong>Copy level</strong> (⧉): copies the level and your moves so far as text, to
+paste into a message (to show someone a level you&#39;re stuck on, or one
+you think can&#39;t be done).</li>
+</ul>
+<p>The board shows 9 tiles across and down, and follows Pip around bigger
+levels.</p>
+<p>The clock (and every monster) waits until your first move, so take your
+time looking at a level before you start.</p>
+<h2>What&#39;s what</h2>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shard</td>
+<td>Collect them all (or as many as the level says). The gate opens when none are left.</td>
+</tr>
+<tr>
+<td>Gate and portal</td>
+<td>Walk through the opened gate and into the portal to finish.</td>
+</tr>
+<tr>
+<td>Hint</td>
+<td>Stand on it to read a tip.</td>
+</tr>
+<tr>
+<td>Keys and doors</td>
+<td>A key opens one door of its color and is used up; a green key opens any number of green doors. Keys aren&#39;t always on your way: some have to be fetched.</td>
+</tr>
+<tr>
+<td>Water and fins</td>
+<td>Water drowns you, unless you&#39;re wearing fins. Monsters drown in it too. A crate pushed in sinks and leaves mud you can walk on.</td>
+</tr>
+<tr>
+<td>Fire and heat shield</td>
+<td>Fire burns you, unless you have a heat shield. It burns monsters too, apart from crawlers and wanderers, which keep out of it.</td>
+</tr>
+<tr>
+<td>Ice and cleats</td>
+<td>You slide until you reach solid ground, and bounce back off walls. Cleats let you walk on ice.</td>
+</tr>
+<tr>
+<td>Ice corner</td>
+<td>Ice with a curved wall across one corner: slide in through an open side and it turns you out through the other. From its walled sides it&#39;s a wall.</td>
+</tr>
+<tr>
+<td>Conveyors and mag boots</td>
+<td>Conveyors carry you along, fast. You can step off to either side, but not stop or walk back along one. Mag boots let you walk on them.</td>
+</tr>
+<tr>
+<td>Random conveyor</td>
+<td>A conveyor that pushes a different way each time.</td>
+</tr>
+<tr>
+<td>Crate</td>
+<td>Push it. Crates slide on ice and ride conveyors, sink in water as mud, set off bombs safely and press buttons.</td>
+</tr>
+<tr>
+<td>Bomb</td>
+<td>Goes off when anything touches it.</td>
+</tr>
+<tr>
+<td>Gravel</td>
+<td>You can walk on it; monsters won&#39;t.</td>
+</tr>
+<tr>
+<td>Button and toggle walls</td>
+<td>A green button flips every toggle wall between shut and open.</td>
+</tr>
+<tr>
+<td>Trap and brown button</td>
+<td>A trap holds whatever goes in, you included, until something stands on its brown button.</td>
+</tr>
+<tr>
+<td>Cloner and red button</td>
+<td>A red button makes a copy of the crate or monster in its cloner.</td>
+</tr>
+<tr>
+<td>Teleporter</td>
+<td>Sends you to the next teleporter and pushes you out the other side.</td>
+</tr>
+<tr>
+<td>Thief</td>
+<td>Takes all your gear (fins, shield, cleats, mag boots), but not your keys.</td>
+</tr>
+<tr>
+<td>Thin wall</td>
+<td>A wall along one edge of a tile.</td>
+</tr>
+<tr>
+<td>Pop-up wall</td>
+<td>You can cross it once: it turns to wall behind you.</td>
+</tr>
+<tr>
+<td>Blue wall</td>
+<td>Some are real and some are fake, and they look the same. Walk into one to find out.</td>
+</tr>
+<tr>
+<td>Invisible wall</td>
+<td>A wall you can&#39;t see. Some show themselves when you bump into them.</td>
+</tr>
+<tr>
+<td>Roller</td>
+<td>Rolls back and forth in a straight line.</td>
+</tr>
+<tr>
+<td>Crawler and creeper</td>
+<td>Crawl along with a wall on their left (crawler) or right (creeper).</td>
+</tr>
+<tr>
+<td>Hunter</td>
+<td>Comes straight for you at half your speed.</td>
+</tr>
+<tr>
+<td>Tank and blue button</td>
+<td>A tank drives straight on and stops when blocked. A blue button turns every tank round.</td>
+</tr>
+<tr>
+<td>Flare</td>
+<td>Goes straight and turns right when blocked. Lives in fire as well as on floor.</td>
+</tr>
+<tr>
+<td>Skimmer</td>
+<td>Goes straight and turns left when blocked. Lives on water as well as on floor.</td>
+</tr>
+<tr>
+<td>Wanderer</td>
+<td>Goes straight, and turns a random way when blocked.</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>Oozes a random way each move, at half your speed.</td>
+</tr>
+</tbody></table>
+<p>Monsters keep to floor and the things on it (buttons, traps, teleporters,
+ice, conveyors). Walking into water drowns them and fire burns them, apart
+from flares in fire and skimmers on water. Mud, gravel and items are safe
+from them. Touching any monster ends the run.</p>
+<h2>Alpha, campaign 1: Training</h2>
+<ol>
+<li><strong>Basics:</strong> walking, shards, the gate and the portal.</li>
+<li><strong>Keys:</strong> colored keys and doors, and going out of your way to fetch them.</li>
+<li><strong>Crates:</strong> pushing, and not getting them stuck.</li>
+<li><strong>Water:</strong> mud bridges, then fins.</li>
+<li><strong>Fire:</strong> flames, the heat shield, and bombs.</li>
+<li><strong>Ice:</strong> sliding, bouncing, corners that turn you, cleats.</li>
+<li><strong>Conveyors:</strong> riding, stepping off, mag boots.</li>
+<li><strong>Buttons:</strong> toggle walls that flip open and shut.</li>
+<li><strong>Teleporters and Thieves:</strong> getting around, and losing your gear.</li>
+<li><strong>Rollers:</strong> your first monsters, and what stops them.</li>
+<li><strong>Crawlers:</strong> monsters that follow the walls.</li>
+<li><strong>Hunters:</strong> monsters that come for you.</li>
+<li><strong>Against the Clock:</strong> timed levels, ending with the Grand Tour.</li>
+</ol>
+<h2>Alpha, campaign 2: Expert</h2>
+<p>Expert opens once you&#39;ve finished Training (or ticked &quot;Unlock every level&quot;).
+Its chapters: <strong>Locksmith</strong> (keys), <strong>Heavy Lifting</strong> (crates), <strong>Deep Water</strong>,
+<strong>Wildfire</strong> (fire and bombs), <strong>Black Ice</strong>, <strong>Assembly Line</strong> (conveyors),
+<strong>Circuits</strong> (buttons), <strong>Wormholes</strong> (teleporters and thieves), <strong>Swarm</strong>
+(rollers and crawlers), <strong>Pursuit</strong> (hunters) and <strong>Overtime</strong> (against the
+clock).</p>
+<h2>Beta and Gamma</h2>
+<p><strong>Beta</strong> has three chapters: <strong>Lessons</strong> (one level per family of things,
+ending with a timed graduation), <strong>Ideas</strong> (one idea per level: the order
+you do things in, stepping stones, tag with a hunter, a garden behind a
+gate, wormholes, a ring road of ice corners) and <strong>Harder Ideas</strong>.</p>
+<p><strong>Gamma</strong> has <strong>Lessons</strong> (gravel and three hunters, fences of thin walls
+and pop-ups, a blue-wall maze with a hidden room, a trap, a cloner, a tank,
+and a menagerie of the new monsters) and <strong>Ideas</strong>.</p>
+<p>Your best time and move count for each level are kept in this browser.</p>
+<h2>Level packs and the editor</h2>
+<p>Level packs are <code>.dat</code> files, the format the classic tile-maze games and
+their fan-made packs use. Each pack plays by one of two sets of rules, which
+you choose when you add it (and can change later):</p>
+<ul>
+<li><strong>Classic rules</strong> follow the classic games: ice slides at full speed, and
+teleporters send you backwards through the list.</li>
+<li><strong>Shard Run rules</strong> are this game&#39;s: ice slides at walking speed, and
+teleporters send you forwards.</li>
+</ul>
+<p>Everything else is the same under both.</p>
+<ul>
+<li><strong>To play a pack</strong>, open the <strong>Uploaded</strong> tab and choose a <code>.dat</code> file.
+Its levels appear in the tab, in the file&#39;s order, kept in this browser
+(the same file added again keeps its progress). A level that uses
+something Shard Run doesn&#39;t have (Pip starting in water, say) is listed
+but can&#39;t be played.</li>
+<li><strong>To make levels</strong>, open <strong>✎ Make levels</strong>. Paint tiles, things and
+monsters onto the board, set which way things face, hide a tile under
+another, then try the level, ask whether it can be won, and download your
+levels as a <code>.dat</code> pack to share. Your work in progress is kept in this
+browser, and you can open a <code>.dat</code> file to edit it.</li>
+</ul>
+<p>Packs made here should open in other <code>.dat</code> players, and theirs open here.
+Shard Run&#39;s own names are used throughout: a fireball is a flare here, a
+glider a skimmer, and so on. Classic rules are close to the classic games,
+not exact: monsters, for instance, move on their own clock rather than in
+lockstep, and a few rare cases (stacked monsters, Pip starting in water or
+fire) aren&#39;t supported.</p>
+<h2>Inspiration</h2>
+<p>Shard Run is an original game, with its own levels, characters and art. Its
+kind of puzzle comes from the tile-based maze games of the late &#39;80s and
+early &#39;90s.</p>
+
+    </article>
+  </main>
+</body>
+</html>

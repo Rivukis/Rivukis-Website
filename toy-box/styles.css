@@ -1,0 +1,12 @@
+:root { color-scheme: dark; --bg: #16161d; --fg: #f4f1ea; --muted: #a9a6b8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, -apple-system, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.02em; }
+.lead { color: var(--muted); max-width: 60ch; }
+.grid { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tile { position: relative; padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--c) 22%, var(--bg)); border: 2px solid var(--c); }
+.tile h2 { margin: 0; font-size: 20px; }
+.tile p { margin: 6px 0 0; }
+.tile .sub { color: var(--muted); font-size: 13px; text-transform: lowercase; }
+.num { position: absolute; top: 12px; right: 14px; font-weight: 700; color: var(--c); }

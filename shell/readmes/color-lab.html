@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Lab readme</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111318%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../home.css?v=5891232cf1bfc273f6b6dc65900272950cde553a">
+  <script src="../../shell/bar.js?v=5891232cf1bfc273f6b6dc65900272950cde553a" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="readme-nav">
+      <a href="../../">← All websites</a>
+      <a class="visit" href="../../color-lab/">Visit Color Lab</a>
+    </nav>
+    <article class="readme">
+<h1>Color Lab</h1>
+<p>A playground for colors, with three modes (the tabs at the top):</p>
+<ul>
+<li><strong>Palette</strong>: evenly spaced hues that work in both light and dark mode,
+tried on text, buttons, tags, alerts and charts.</li>
+<li><strong>Theme</strong>: a whole light and dark app theme from one or two colors,
+shown on a sample app.</li>
+<li><strong>Distinct set</strong>: colors that are easy to tell apart on one screen, like
+puzzle pieces or players, checked for color blindness.</li>
+</ul>
+<p>Settings are kept in your browser. A link can open a mode directly by
+ending in <code>#palette</code>, <code>#theme</code> or <code>#distinct</code>.</p>
+<h2>Palette</h2>
+<p>It picks evenly spaced hues, sets each one to a lightness that reads well
+on your light and dark backgrounds, and shows the result side by side.</p>
+<h3>The layout</h3>
+<ul>
+<li><strong>At the top</strong>, the colors: light mode in the top row, each color&#39;s dark
+mode pair underneath it. The number under each color is its contrast
+ratio on that background (✗ means it&#39;s too low). Tap a color for its hex
+code and <code>oklch()</code> value. This strip stays on screen as you scroll.</li>
+<li><strong>The wheels</strong>: one per setting. Spin any of them (swipe, mouse wheel,
+tap a value, or the arrow keys) and the colors change as you go.</li>
+<li><strong>Checks</strong>: anything wrong, with what fixes it and an <strong>Apply</strong> button
+that makes the change for you. When nothing here can fix something, the
+check says so.</li>
+<li><strong>Below</strong>, sections that open and close: UI examples (text, buttons,
+tags, alerts), chart examples (made-up numbers, just to see the colors
+as chart series), codes and contrast, how far apart the colors are,
+every hue at every lightness, and the colors as CSS or JSON to copy.</li>
+</ul>
+<h3>How it works</h3>
+<p>Colors are made in <strong>Oklch</strong>, a color space where equal steps look like
+equal changes. Every color has three numbers:</p>
+<ul>
+<li><strong>L</strong>: lightness, 0 (black) to 1 (white).</li>
+<li><strong>C</strong>: chroma, how colorful it is. 0 is gray; screens top out around 0.32.</li>
+<li><strong>h</strong>: hue, an angle around the color circle.</li>
+</ul>
+<p>Each hue gets one lightness in light mode (darker, to stand out on white)
+and another in dark mode (lighter, for dark backgrounds), with the same
+hue in both.</p>
+<h3>The wheels</h3>
+<ul>
+<li><strong>Colors</strong>: how many hues.</li>
+<li><strong>Boldness</strong>: turns every color&#39;s chroma down together. 0 is gray.</li>
+<li><strong>Light L / Dark L</strong>: the lightness used in each mode.</li>
+<li><strong>Contrast</strong>: the WCAG contrast ratio every color must reach on its
+background. 4.5 is the usual minimum for text, 3 for large text and
+chart marks.</li>
+<li><strong>Uniform</strong>: on, every hue gets the same chroma, the most the weakest
+hue can manage, so none shouts louder than the others. Off, each hue
+goes as colorful as it can.</li>
+<li><strong>Same chroma</strong>: on, a color has the same chroma in both modes. Off,
+each mode goes as colorful as it allows.</li>
+<li><strong>Order</strong>: <em>Hue</em> goes around the circle. <em>Spread</em> puts each color far
+from the one before it and from all the earlier ones, for charts.</li>
+<li><strong>Anchors</strong>: <em>RGB</em> splits the circle evenly between the screen&#39;s red,
+green and blue. <em>+CMY</em> also anchors on yellow, cyan and magenta, so those
+exact hues are in the palette.</li>
+<li><strong>Snap</strong>: on, the count steps by the number of anchors (3 or 6) and hues
+split each arc between anchors evenly. Off, any count, spaced evenly
+around the circle.</li>
+<li><strong>Chroma cap</strong>: the most chroma tried.</li>
+<li><strong>Check for</strong>: <em>UI</em> checks colors for text, buttons and tags. <em>Charts</em> is
+stricter, because chart colors touch and need to differ a lot.</li>
+<li><strong>Color blind</strong>: shows everything as someone with protanopia
+(red-blind), deuteranopia (green-blind) or tritanopia (blue-blind) sees
+it.</li>
+<li><strong>Examples</strong>: which modes the examples show.</li>
+</ul>
+<p>The light and dark backgrounds can be changed under the wheels.</p>
+<h3>Tips</h3>
+<ul>
+<li><strong>Where&#39;s yellow?</strong> Yellow only looks yellow when it&#39;s very light. At a
+lightness dark enough to read on white, it&#39;s olive. For a real yellow,
+use <strong>Anchors +CMY</strong> and look at dark mode with <strong>Dark L</strong> around 0.85
+or more, <strong>Uniform</strong> off and <strong>Same chroma</strong> off. With <strong>RGB</strong> anchors,
+12 colors land either side of yellow (gold and a yellow-green), because
+in Oklch yellow sits much closer to green than to red.</li>
+<li><strong>Brown is dark orange.</strong> &quot;Every hue at every lightness&quot; shows orange
+turning brown and yellow turning olive as they get darker.</li>
+<li><strong>One lightness per color limits how many you can tell apart.</strong> For
+charts, keep to about 6 colors, use the Spread order, and label series
+directly.</li>
+<li><strong>Color blindness:</strong> with every color at one lightness, people with
+red-green color blindness lose most of the difference, whatever the
+settings. Add labels, icons or patterns when color carries meaning.</li>
+</ul>
+<h2>Theme</h2>
+<p>Pick a main color and, if you like, a second one. Color Lab works out
+everything an app needs in both light and dark mode, so the whole screen
+feels like one theme: the page, cards, top and bottom bars, text, buttons,
+selected chips and tabs, the floating button, borders and errors. It shows
+them on a sample app.</p>
+<p>The sample app fills the screen, shrunk to fit, and the controls are
+pinned to the bottom, so every change shows straight away, on a phone too.
+The color lists and the wheels scroll sideways.</p>
+<ul>
+<li><strong>Where the colors come from</strong>: <em>Curated</em> pairs picked by hand, each with
+its own look (try <em>Latte &amp; Forest</em> and <em>Latte &amp; Honey</em>: the same light
+brown, one with deep green text, the other with yellow bars); <em>Named</em>,
+twelve main colors chosen so their themes don&#39;t look alike, plus a second
+color by name or <em>Auto</em>; or <em>Custom</em>, any color you like.</li>
+<li><strong>The checks</strong> fold into one line next to them (“✓ All good · 1 note”).
+Tap it to read them.</li>
+<li><strong>Tap anything in the sample app</strong> to see which colors it uses.</li>
+<li><strong>Below</strong>, when you scroll down: each color&#39;s full range from black to
+white (its <em>tonal palette</em>: brown, light brown, dark brown…), a table of
+which color goes where, and the theme as CSS, JSON or SwiftUI code to
+copy.</li>
+</ul>
+<h3>How two colors work together</h3>
+<p>An app doesn&#39;t need a list of colors; it needs a color for each job. Each
+job (a <em>role</em>) takes one shade of one color:</p>
+<ul>
+<li><strong>The main color</strong> is for the most important things: main buttons, links,
+switches that are on, the selected tab, progress bars, the floating
+button.</li>
+<li><strong>The second color</strong> is for the next most important: selected chips, the
+selected item in the bottom bar, tonal buttons.</li>
+<li><strong>A third color</strong> is worked out 60° round the color circle from the main
+one, on the side away from the second, for tips and accents.</li>
+<li><strong>Backgrounds, cards and bars</strong> are a shade of the main color (or the
+second, or gray): near-white, tinted, or a real light shade like latte.</li>
+<li><strong>Text, icons and lines</strong> can be near-black, or a deep shade of either
+color, such as dark brown or deep green.</li>
+</ul>
+<p>The second color doesn&#39;t have to stay in the small things. Put it in the
+text or the bars and two themes on the same light brown feel completely
+different. That&#39;s what makes a second color worth picking.</p>
+<p>So the two colors are never blended. Each role sits at a set lightness
+whatever its color, and the text on it is chosen to be readable, so any
+main color works with any second color.</p>
+<p>This is the method behind Material Design 3&#39;s dynamic color (Android
+builds its theme from your wallpaper this way), using Google&#39;s open-source
+Material Color Utilities. The second color is picked by hand here, which
+Material usually works out for you. Rich backgrounds, colored text and
+colored bars go further than Material&#39;s defaults; they&#39;re picked and
+checked for contrast the same way.</p>
+<h3>The wheels</h3>
+<ul>
+<li><strong>Style</strong>: <em>Vivid</em> keeps your colors as strong as you picked them, and
+your exact main color is the floating button. <em>Soft</em> calms everything
+down (Material&#39;s default).</li>
+<li><strong>Page</strong>: how much color the page and cards get. <em>Quiet</em> is
+Material&#39;s near-white (near-black in dark mode), <em>Tinted</em> a visible
+tint, <em>Rich</em> a real light shade (a deep one in dark mode).</li>
+<li><strong>Page color</strong>: which color the page and cards are a shade of: the main
+color, the second, or gray.</li>
+<li><strong>Text</strong>: body text, icons and lines in near-black (<em>Plain</em>) or a deep
+shade of the main or second color.</li>
+<li><strong>Bars</strong>: the top and bottom bars in the page&#39;s own color, or filled with
+the main or second color.</li>
+<li><strong>Bar shade</strong>: in light mode, colored bars can be <em>Deep</em> (light text) or
+<em>Light</em> (dark text). In dark mode they&#39;re always a deep shade, so a
+bright color never fills the edges of a dark screen.</li>
+<li><strong>Auto 2nd</strong>: how the second color is worked out when it&#39;s <em>Auto</em>: the
+main color&#39;s own hue but calmer (<em>Tonal</em>), 30° away (<em>Analog</em>),
+opposite, a third of the way round (<em>Triadic</em>), or next to the opposite
+(<em>Split</em>).</li>
+<li><strong>Harmonize</strong>: turns a picked second color up to 15° toward the main one,
+so an odd pair sits together better.</li>
+<li><strong>Contrast</strong>: Standard, Medium or High.</li>
+<li><strong>Examples</strong>: light, dark or both.</li>
+<li><strong>Color blind</strong>: shows the sample as someone with color blindness sees
+it.</li>
+</ul>
+<h3>Things to know</h3>
+<ul>
+<li>The checks warn when the second color is so close in hue to the main one
+that it looks like another shade of it.</li>
+<li>For many pairs, color-blind people see the two colors as much the same.
+That&#39;s fine as long as the two colors never carry meaning on their own:
+a selected chip or tab should also look different in another way, such
+as a tick or a bolder label.</li>
+<li>On <em>Rich</em> backgrounds, a pale color (like a light yellow floating
+button) is made a step darker so it still shows against the page.</li>
+<li>In <em>Soft</em> style some main colors come out nearly the same (brown, orange
+and amber all become a muted brown). <em>Vivid</em> keeps them apart.</li>
+</ul>
+<h2>Distinct set</h2>
+<p>Colors picked to be as different from each other as possible, for things
+that sit side by side on one screen: puzzle pieces, players, map areas.</p>
+<ul>
+<li><strong>At the top</strong>, the colors on your board. Tap one for its codes.</li>
+<li><strong>The sample boards</strong> show them as pieces, as people with normal vision
+and the three kinds of color blindness see them.</li>
+<li><strong>The controls</strong> are pinned to the bottom of the screen, so every change
+shows straight away: the checks folded into one line, the board colors,
+and the wheels (they scroll sideways).</li>
+<li><strong>Below</strong>, when you scroll down: the codes, how far apart the closest
+colors are, and the colors as CSS or JSON.</li>
+</ul>
+<h3>The wheels</h3>
+<ul>
+<li><strong>Pieces</strong>: how many colors (2 to 30).</li>
+<li><strong>From</strong>: <em>Any</em> color a screen can show; <em>Named</em>, only colors with plain,
+different names (red, sky blue, olive…), so players can say “the blue
+one”; or a published set: <em>Okabe–Ito</em>, <em>Tol bright</em>, <em>Tol vibrant</em>
+(all made for color-blind readers) or <em>Kelly</em> (22 colors of maximum
+contrast).</li>
+<li><strong>Board</strong>: a light or dark background (the colors can be changed above
+the wheels).</li>
+<li><strong>Contrast</strong>: how much every piece must stand out from the board. 1 means
+anything goes, which is fine for pieces with an outline; 3 is the rule
+for shapes with no outline.</li>
+<li><strong>CB safe</strong>: on, two colors only count as different if they are for
+everyone, including people with color blindness. Off allows more vivid
+sets.</li>
+<li><strong>Grays</strong>: leave out near-grays, which can look like an empty space.</li>
+<li><strong>Shapes</strong>: puts a shape on each piece too, so color isn&#39;t the only
+difference.</li>
+<li><strong>Color blind</strong>: shows the colors at the top as a color-blind person sees
+them.</li>
+</ul>
+<h3>How it picks</h3>
+<p>It&#39;s the usual method for this (Glasbey&#39;s). It starts with every color a
+screen can show and drops the ones too close to the board. It picks the
+color farthest from the board, then, each time, the color farthest from
+all those picked so far. Then it swaps any pick for a better one if there
+is one. The colors come out most distinct first, so the first few are
+always the best few.</p>
+<h3>Things to know</h3>
+<ul>
+<li><strong>The more colors, the closer they get.</strong> About 8 can all be clearly
+different for everyone; past 12 or so, some pairs get close. Shapes,
+symbols or labels help.</li>
+<li><strong>Yellow and pale colors on a white board</strong> barely stand out. Give pieces
+an outline, or use a darker board.</li>
+</ul>
+
+    </article>
+  </main>
+</body>
+</html>

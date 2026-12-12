@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Runner readme</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111318%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27sans-serif%27 font-size=%2716%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../home.css?v=5891232cf1bfc273f6b6dc65900272950cde553a">
+  <script src="../../shell/bar.js?v=5891232cf1bfc273f6b6dc65900272950cde553a" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="readme-nav">
+      <a href="../../">← All websites</a>
+      <a class="visit" href="../../gold-runner/">Visit Gold Runner</a>
+    </nav>
+    <article class="readme">
+<h1>Gold Runner</h1>
+<p>A classic-style dig-and-run platform game, in the spirit of the early &#39;80s
+home-computer games where you dig holes to trap the guards chasing you, and
+above all their 1994 sequel, with exit doors, teleporters, keys, bombs and
+tools. Play the
+built-in levels, make your own in the level editor, and import levels as text,
+including ones made with fan-made editors for the classic games.</p>
+<p>You&#39;re a miner in a hard hat. Collect every piece of gold on the screen while
+bandits chase you. When the last piece is gone, the exit door opens and any
+hidden ladders appear: walk into the door to clear the level. A level with no
+door is left the way the first game did it, by climbing off the top row.</p>
+<p>There are no lives and no score. Play any level, as often as you like; if
+you&#39;re caught, the level starts again.</p>
+<h2>Playing</h2>
+<ul>
+<li><strong>Move:</strong> arrow keys or WASD (I J K L work too). Run along floors, climb
+ladders, and go hand over hand along ropes. Press down on a rope to let go.</li>
+<li><strong>Dig:</strong> Z digs the brick below and to your left, X below and to your right
+(Q / E and U / O work too). Only bricks with nothing on top can be dug, and
+you can&#39;t dig while falling.</li>
+<li><strong>Use</strong> the item you&#39;re holding: C or Space. Standing on another item, the
+same key swaps it for yours.</li>
+<li><strong>Hide:</strong> up in an alcove, down to come out.</li>
+<li><strong>Pause:</strong> P or Esc. <strong>Start again</strong> if you&#39;re stuck: R.</li>
+<li>On a phone or tablet, use the on-screen pad, the two dig buttons and Use.</li>
+<li><strong>Speed:</strong> slow, normal or fast, with the button under the game.</li>
+</ul>
+<p>The level waits for your first key, so take a look around before you start.</p>
+<h2>The rules</h2>
+<ul>
+<li>Holes fill back in after a few seconds. Anyone still inside is buried: a
+buried guard comes back at the top of the screen.</li>
+<li>Guards fall into holes and are stuck for a moment, then climb out. While one
+is stuck you can run across its head. A guard carrying gold drops it when it
+falls into a hole.</li>
+<li>Guards run at two thirds of your speed. They pick up gold they run over and
+drop it somewhere later.</li>
+<li>You can&#39;t be hurt by falling, but you can&#39;t steer while you fall. Ropes
+catch you as you fall past them.</li>
+<li>Trap bricks look like any other brick, but you fall straight through them.</li>
+<li>Touching a guard that&#39;s up and about catches you. Guards that are snared,
+gassed, dazed or pinned under a rock are harmless.</li>
+</ul>
+<h2>Terrain</h2>
+<ul>
+<li><strong>Bedrock</strong> can&#39;t be dug by hand. A jackhammer drills through it, and a big
+bomb breaks it.</li>
+<li><strong>Phase blocks</strong> fade away for a few seconds, then come back, on a steady
+beat. They flicker just before they change, and crush anyone inside when
+they return.</li>
+<li><strong>Goo</strong> blocks are sticky: anyone on them crawls along at a third of your
+usual speed. Guards crawl just as slowly as you do.</li>
+<li><strong>Conveyor belts</strong> carry anyone standing on them along.</li>
+<li><strong>Teleporters</strong> come in up to four coloured pairs: step on a pad and you
+appear at its exit a moment later. Guards use them too.</li>
+<li><strong>Alcoves</strong> are niches in the wall. Press up in one to hide: guards can&#39;t
+catch you there, and wander about while they can&#39;t see you. Press down to
+come out.</li>
+<li><strong>Coloured doors</strong> (red, green, yellow) are walls until you bring their key:
+walk up beside, above or below one holding the key, and the door opens and
+the key is used up.</li>
+</ul>
+<h2>Items</h2>
+<p>Walk over an item to pick it up. You hold one at a time; press C or Space to
+use it, or, standing on another item, to swap. Keys are held the same way.</p>
+<ul>
+<li><strong>Snare:</strong> set it on the floor where you stand. The next guard to walk in
+hangs upside down for good, and the others walk past it. It never catches
+you.</li>
+<li><strong>Gas:</strong> sprays a cloud over the three tiles in front of you. Guards in it
+are held still until it clears (about six seconds), then stay dazed a little
+longer. It doesn&#39;t work on guards on ladders or ropes. You keep it.</li>
+<li><strong>Jackhammer:</strong> drills straight down through the brick or bedrock you stand
+on, one block each time you press. The shaft fills back in, like a dug hole.
+You keep it.</li>
+<li><strong>Pickaxe:</strong> knocks the block above the next tile loose. It falls, pins a
+guard it lands on, and settles as a brick. You keep it.</li>
+<li><strong>Small bomb:</strong> drop it and get clear. It blows up the bricks next to it, and
+anyone next to it. Blown-up bricks grow back after about thirteen seconds.</li>
+<li><strong>Big bomb:</strong> the same, two tiles all round, bedrock included.</li>
+<li><strong>Goo bucket:</strong> pours goo over the floor of the three tiles in front of you,
+for good, to slow guards down. It stops at a gap, a ladder or a wall.</li>
+</ul>
+<h2>Levels</h2>
+<ul>
+<li><strong>Levels:</strong> 10 built-in levels. Start from any of them; clear one and the
+next follows. Cleared levels get a tick.</li>
+<li><strong>Features:</strong> 19 short levels, one for each part of the game, from digging
+to bombs. Each says what it shows before you start.</li>
+<li><strong>My levels:</strong> levels you make. &quot;New level&quot; opens the editor: pick a tile,
+item or actor and click or drag to paint it, and click a tile again (or
+right-click) to rub it out. The editor shows hidden ladders faintly and marks
+trap bricks. &quot;Try it&quot; plays the level straight away. Levels save as you go,
+and can be copied or downloaded as text.</li>
+<li><strong>The level check:</strong> under the editor, one line says whether your level can
+be won, and it updates a moment after each change. It first looks at the
+map: if the runner, an exit or a teleporter&#39;s exit is missing, gold is
+walled off, or no exit can be reached after the last piece, it says so (and
+frames gold that can&#39;t be reached in red). Then it plays the level itself,
+without the guards and then with them, timing and all, looking for a way to
+win. &quot;Can be won, guards and all&quot; means it found one. If it can&#39;t find a
+way past the guards, it says so: the level may be impossible, or just very
+hard. A level always plays out the same way for the same moves, so a way
+the check finds works for you too.</li>
+<li><strong>Imported:</strong> add levels from a file or pasted text. Each import becomes a
+pack you can play through, download again, or delete. &quot;Copy to My levels&quot;
+puts an imported level in the editor so you can change it.</li>
+</ul>
+<p>Everything is kept in your browser, on this device.</p>
+<h2>Levels as text</h2>
+<p>A level is 28 tiles wide and 16 tall. As text, it&#39;s 16 lines of 28
+characters, one per tile. The first ten below are the plain notation that
+fan-made level editors and remakes of the classic dig-and-run games share; the
+rest are Gold Runner&#39;s additions.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Tile</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>space</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>Brick (can be dug)</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>Bedrock (can&#39;t be dug by hand)</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Ladder</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Rope</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Trap brick (looks like a brick; you fall through)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Hidden ladder (appears when all the gold is taken)</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Gold</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>Guard (up to 5)</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>Runner: you (exactly one)</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Exit door (opens when all the gold is taken)</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>Phase block</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Goo</td>
+</tr>
+<tr>
+<td><code>&lt;</code> <code>&gt;</code></td>
+<td>Conveyor belt, moving left or right</td>
+</tr>
+<tr>
+<td><code>a</code> <code>b</code> <code>c</code> <code>d</code></td>
+<td>Teleporter pads</td>
+</tr>
+<tr>
+<td><code>A</code> <code>B</code> <code>C</code> <code>D</code></td>
+<td>Their exits (<code>a</code> sends you to <code>A</code>, and so on)</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Snare</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Gas</td>
+</tr>
+<tr>
+<td><code>j</code></td>
+<td>Jackhammer</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Pickaxe</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Small bomb</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Big bomb</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>Goo bucket</td>
+</tr>
+<tr>
+<td><code>R</code> <code>G</code> <code>Y</code></td>
+<td>Red, green and yellow doors</td>
+</tr>
+<tr>
+<td><code>r</code> <code>g</code> <code>y</code></td>
+<td>Their keys</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>Alcove</td>
+</tr>
+</tbody></table>
+<p>Import reads:</p>
+<ul>
+<li>text with one or more levels, with or without a line between them;
+a line such as <code>; Level 2: The Pit</code> names the level after it,</li>
+<li>JSON: a list of levels (each a list of 16 strings, or <code>{ &quot;name&quot;, &quot;rows&quot; }</code>),</li>
+<li>source code that holds each level as 16 quoted strings of 28 characters.</li>
+</ul>
+<p>Short lines are padded with empty tiles. A level with more than five guards
+keeps the first five, and one without a runner is skipped; the import box says
+when it changes or skips anything. Levels typed up for the first game have no
+exit door, so you leave them by the top row, as you did then.</p>
+<h2>Where the rules come from</h2>
+<p>The rules follow the 1994 sequel wherever its behaviour is known, and the
+first game where it isn&#39;t. The 1983 game&#39;s code has been taken apart and
+published by fans, so its rules are known exactly; the 1994 game&#39;s never has
+been, so its timings come from gameplay videos and players&#39; memories, and
+some (how fast everyone runs, how long holes stay open) are still the first
+game&#39;s.</p>
+<p>Every picture in Gold Runner, and all its levels, were made for it.</p>
+
+    </article>
+  </main>
+</body>
+</html>
