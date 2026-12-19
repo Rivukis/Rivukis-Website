@@ -1,0 +1,660 @@
+/*
+ * Chippy's look comes from a theme (src/ui/theme.ts): the page's colors and panels are tokens
+ * set under :root[data-theme="<id>"] below, and every rule uses the tokens, so a new theme only
+ * redefines them. Bevel, the first theme and the default, is a 90s desktop game: grey windows
+ * with raised and sunken edges, blue title bars and red LED counters, on a teal desktop.
+ *
+ * A raised edge: border-color var(--hi) var(--lo) var(--lo) var(--hi) (lit top-left, shaded
+ * bottom-right); a sunken one, the other way round.
+ */
+:root,
+:root[data-theme="bevel"] {
+  --desk: #2f6b66;
+  --desk-dots: rgba(255, 255, 255, 0.08);
+  --desk-text: #e4f6f3;
+  --face: #c4c4c4;
+  --face-hover: #d2d2d2;
+  --well: #a9a9a9;
+  --field: #ffffff;
+  --hi: #ffffff;
+  --lo: #6c6c6c;
+  --edge: #000000;
+  --text: #111111;
+  --muted: #4a4a4a;
+  --title-a: #13307a;
+  --title-b: #4677c8;
+  --title-text: #ffffff;
+  --select: #13307a;
+  --select-text: #ffffff;
+  --good: #0a6a26;
+  --warn: #8a3a00;
+  --bad: #b00000;
+  --led-bg: #000000;
+  --led-on: #ff2b2b;
+  --led-off: #3a0a0a;
+  --led-done: #3dff6a;
+  --screen: #000000;
+  --screen-text: #ffe066;
+  --font: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  color: var(--text);
+  font: 15px/1.4 var(--font);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--desk) radial-gradient(var(--desk-dots) 1px, transparent 1.6px) 0 0 / 10px 10px;
+}
+
+a { color: var(--select); }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+canvas.icon { display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Shared pieces: windows, title bars, raised buttons, sunken wells ---- */
+
+.window,
+.list-screen,
+.editor-screen {
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+
+.titlebar,
+.list-screen::before,
+.editor-screen::before {
+  display: block;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: var(--title-text);
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.list-screen::before { content: "Chippy"; margin: -2px -2px 0; }
+.editor-screen::before { content: "Chippy — Level editor"; margin: -2px -2px 12px; }
+
+/* Anything that's a button looks raised, and sinks when pressed. */
+.menu-btn,
+.back,
+.icon-btn,
+.pad,
+.panel-buttons button,
+.pack-remove,
+.ed-btn,
+.ed-tool,
+.look-gender,
+.set-tab,
+.play-next,
+.upload-button,
+.ed-open {
+  background: var(--face);
+  color: var(--text);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 1px 1px 0 var(--edge);
+  border-radius: 0;
+  text-decoration: none;
+}
+.menu-btn:hover,
+.back:hover,
+.icon-btn:hover,
+.pad:hover,
+.panel-buttons button:hover,
+.pack-remove:hover,
+.ed-btn:hover,
+.ed-tool:hover,
+.look-gender:hover,
+.set-tab:hover,
+.play-next:hover,
+.upload-button:hover,
+.ed-open:hover { background: var(--face-hover); }
+.menu-btn:active,
+.back:active,
+.icon-btn:active,
+.pad:active,
+.panel-buttons button:active,
+.pack-remove:active,
+.ed-btn:active,
+.ed-tool:active,
+.look-gender:active,
+.set-tab:active,
+.play-next:active,
+.upload-button:active,
+.ed-open:active {
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: none;
+}
+button:disabled { color: var(--muted); cursor: default; opacity: 0.7; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 1px dotted var(--text); outline-offset: -5px; }
+
+/* Text fields and lists sit in a sunken white well. */
+select, .ed-field input, .ed-field textarea {
+  background: var(--field);
+  color: var(--text);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  border-radius: 0;
+  padding: 3px 6px;
+  font: inherit;
+}
+
+/* ---- Level list ---- */
+
+.list-screen {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px 32px;
+}
+@media (max-width: 1012px) {
+  .list-screen { margin: 0; border-left: 0; border-right: 0; }
+}
+
+.hero { text-align: center; padding: 16px 0 20px; }
+.hero-art { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.hero-art canvas { border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  letter-spacing: 0.02em;
+  color: var(--title-a);
+  text-shadow: 2px 2px 0 var(--hi);
+}
+.tagline { max-width: 560px; margin: 8px auto 0; color: var(--muted); }
+.progress-line { margin: 10px 0 0; color: var(--good); font-weight: 700; }
+
+/* One level a row, as a list (the owner: like the classic game's level list). */
+.levels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.level-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "num name" "num teaches" "num best" "num new";
+  column-gap: 12px;
+  padding: 10px 12px;
+  background: var(--face);
+  color: var(--text);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  text-decoration: none;
+}
+.level-card:hover, .level-card:focus-visible { background: var(--face-hover); outline: none; }
+.level-card:focus-visible .level-name { outline: 1px dotted var(--text); }
+.level-card:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.level-num {
+  grid-area: num;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  background: var(--led-bg);
+  color: var(--led-on);
+  font: 700 18px/1 "Courier New", monospace;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.level-card.cleared .level-num { color: var(--led-done); }
+.level-name { grid-area: name; font-weight: 700; }
+.level-teaches { grid-area: teaches; color: var(--muted); font-size: 0.9rem; }
+.level-best { grid-area: best; margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+.level-card.cleared .level-best { color: var(--good); }
+.level-card.locked { opacity: 0.55; cursor: not-allowed; }
+.level-card.next-up { background: #e6e6c8; }
+.level-new {
+  grid-area: new;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--select);
+}
+.level-odd {
+  grid-area: new;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--warn);
+}
+
+.guide { margin-top: 32px; }
+.guide h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+.guide-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  background: var(--face);
+}
+.guide-icons { display: flex; gap: 3px; flex-shrink: 0; }
+.guide-item p { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+.controls-help { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+.game-screen > .controls-help { color: var(--desk-text); margin-top: 4px; }
+
+/* ---- Campaigns, chapters, packs ---- */
+
+.play-next {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 20px;
+  font-weight: 700;
+}
+
+.campaign { margin-top: 28px; }
+.campaign-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px groove var(--hi);
+}
+.campaign-head h2 { margin: 0; font-size: 1.4rem; color: var(--title-a); }
+.campaign-head p { margin: 2px 0 0; color: var(--muted); grid-column: 1; }
+.chapter {
+  margin-top: 10px;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  background: var(--well);
+}
+.chapter > .levels { padding: 0 8px 8px; }
+.chapter > summary { cursor: pointer; list-style: none; padding: 8px 10px; }
+.chapter > summary::-webkit-details-marker { display: none; }
+.chapter > summary h3::before { content: "▸ "; }
+.chapter[open] > summary h3::before { content: "▾ "; }
+.chapter-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 12px;
+}
+.chapter-head h3 { margin: 0; font-size: 1.05rem; }
+.chapter-head p { margin: 2px 0 0; color: var(--text); font-size: 0.88rem; grid-column: 1; }
+.chapter-count { grid-row: 1; grid-column: 2; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chapter-count.done { color: var(--good); font-weight: 700; }
+
+.unlock-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.set-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px auto 4px;
+}
+.set-tab { padding: 5px 14px; font-weight: 700; font-size: 0.95rem; }
+.set-tab.active {
+  background: var(--select);
+  color: var(--select-text);
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: none;
+}
+.set-tab.editor-link { color: var(--warn); }
+.set-blurb { color: var(--muted); max-width: 46ch; margin: 8px auto 0; }
+
+.upload, .pack-controls {
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  padding: 12px 14px;
+  margin: 0 0 14px;
+}
+.upload h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.upload p { margin: 4px 0; color: var(--muted); }
+.upload-row, .pack-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.upload-button, .ed-open {
+  position: relative;
+  display: inline-block;
+  padding: 5px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.upload-button input, .ed-open input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.upload-status { min-height: 1.4em; color: var(--good) !important; }
+.pack-controls { margin: 8px 0 10px; padding: 8px 12px; }
+.pack-remove, .ed-btn { padding: 4px 12px; font: inherit; cursor: pointer; }
+.pack-missing { flex-basis: 100%; color: var(--muted); }
+.pack-missing ul { margin: 6px 0 0; padding-left: 20px; font-size: 0.9rem; }
+
+/* ---- Game ---- */
+
+.game-screen {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-window { max-width: 100%; }
+/* The title bar: the pack and level number, then the level's name, on one line (cut short with … if need be). */
+.game-title { display: flex; gap: 8px; align-items: baseline; min-width: 0; white-space: nowrap; }
+.game-title .game-num, .game-title .game-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+.game-num { font-weight: 400; opacity: 0.85; flex: 0 1 auto; }
+.game-num::after { content: " —"; }
+.game-name { flex: 0 1 auto; }
+
+/* The menu row under the title bar. */
+.menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 2px groove var(--hi);
+}
+.menu-btn { padding: 2px 10px; min-height: 28px; font-size: 0.9rem; }
+
+.win-body { display: flex; gap: 14px; align-items: flex-start; padding: 12px; }
+
+.board {
+  position: relative;
+  border: 3px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  background: var(--well);
+  touch-action: none;
+  line-height: 0;
+  flex: none;
+}
+.board-canvas { display: block; }
+
+.side-panel { display: flex; flex-direction: column; gap: 12px; width: 232px; }
+.group {
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  padding: 10px 12px;
+}
+.counters { display: flex; flex-direction: column; gap: 10px; }
+.counter { display: flex; flex-direction: column; gap: 4px; }
+.counter-label { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.led {
+  --led-h: 32px;
+  display: inline-flex;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 5px 7px;
+  background: var(--led-bg);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.led-digit { height: var(--led-h); width: auto; transform: skewX(-6deg); }
+.led-digit .on { stroke: var(--led-on); }
+.led-digit .off { stroke: var(--led-off); }
+.led.done .led-digit .on { stroke: var(--led-done); }
+.hud-time.low .led-digit .on { animation: led-blink 1s steps(2) infinite; }
+@keyframes led-blink { 50% { stroke: var(--led-off); } }
+
+/* The inventory: eight sunken slots, keys on top and boots below, each in its own place. */
+.inv-group { align-self: stretch; display: flex; justify-content: center; }
+.hud-inv {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  background: var(--well);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.inv-row { display: flex; gap: 3px; }
+.slot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #d9d9d9;
+  border: 1px solid #b0b0b0;
+}
+.slot-count {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  font: 700 11px/1 var(--font);
+  background: var(--face);
+  padding: 1px 2px;
+}
+
+.hint-bar {
+  min-height: 70px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  background: var(--screen);
+  color: #c8c8c8;
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.hint-bar.is-hint { color: var(--screen-text); }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  line-height: 1.4;
+}
+.overlay[hidden] { display: none; }
+.panel {
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 1px 1px 0 var(--edge);
+  padding: 0 0 14px;
+  text-align: center;
+  max-width: 340px;
+  min-width: 240px;
+}
+.panel h2 {
+  margin: 0 0 10px;
+  padding: 4px 8px;
+  font-size: 1rem;
+  text-align: left;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: var(--title-text);
+}
+.panel p { margin: 4px 14px; color: var(--text); }
+.panel.win p:first-of-type { font-weight: 700; }
+.panel .best { color: var(--good); }
+.panel-buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 12px 0; }
+.panel-buttons button { padding: 5px 14px; min-width: 76px; }
+.panel-buttons button.primary { font-weight: 700; outline: 1px solid var(--edge); }
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+  width: 100%;
+  padding: 0 0 8px;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+.intro[hidden] { display: none; }
+.intro-item { display: flex; align-items: center; gap: 10px; padding: 0 10px; }
+.intro-icons { display: flex; gap: 3px; flex-shrink: 0; }
+.intro-item p { margin: 0; color: var(--text); font-size: 0.88rem; line-height: 1.3; }
+.intro-badge {
+  display: block;
+  padding: 3px 8px;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+  color: var(--title-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dpad {
+  display: none;
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(3, 54px);
+  grid-template-areas: ". up ." "left . right" ". down .";
+  gap: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad { font-size: 1.3rem; touch-action: none; }
+.pad-up { grid-area: up; }
+.pad-down { grid-area: down; }
+.pad-left { grid-area: left; }
+.pad-right { grid-area: right; }
+
+@media (pointer: coarse), (max-width: 640px) {
+  .dpad { display: grid; }
+}
+
+/* Narrow screens: the side panel goes under the board, its counters in a row. */
+@media (max-width: 759px) {
+  .game-screen { padding: 0 0 12px; }
+  .game-window { width: 100%; border-left: 0; border-right: 0; }
+  .win-body { flex-direction: column; align-items: center; padding: 8px; gap: 8px; }
+  .side-panel { width: 100%; max-width: 460px; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+  .counters { grid-column: 1 / -1; flex-direction: row; justify-content: space-around; padding: 6px 8px; }
+  .counter { align-items: center; }
+  .counter-label { font-size: 0.68rem; }
+  .led { --led-h: 22px; align-self: center; padding: 3px 5px; }
+  .inv-group { padding: 4px; }
+  .slot { width: 38px; height: 38px; }
+  .hint-bar { min-height: 0; font-size: 0.82rem; }
+  .game-screen .controls-help { display: none; }
+  .menu-btn { padding: 2px 7px; font-size: 0.82rem; }
+}
+
+/* ---- The level editor ---- */
+.editor-screen { max-width: 1280px; margin: 16px auto; padding: 0 16px 32px; }
+.ed-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.ed-head h1 { margin: 0 8px 0 0; font-size: 1.3rem; }
+.ed-head .back { padding: 4px 12px; font-weight: 700; }
+.ed-btn.primary { font-weight: 700; outline: 1px solid var(--edge); }
+.ed-field { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: 0.92rem; }
+.ed-field textarea { width: min(100%, 520px); resize: vertical; }
+.ed-field input[type="number"] { width: 5em; }
+.ed-body { display: grid; grid-template-columns: 180px minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.ed-side, .ed-palette {
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  padding: 10px;
+}
+.ed-side h3 { margin: 0 0 8px; font-size: 1rem; }
+.ed-levels {
+  margin: 0 0 10px;
+  padding: 4px 4px 4px 26px;
+  max-height: 50vh;
+  overflow: auto;
+  background: var(--field);
+  border: 2px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.ed-level { background: none; border: 0; color: var(--text); font: inherit; padding: 2px 4px; cursor: pointer; text-align: left; width: 100%; }
+.ed-level.current { background: var(--select); color: var(--select-text); font-weight: 700; }
+.ed-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ed-main { min-width: 0; }
+.ed-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.ed-status { min-height: 1.4em; color: var(--warn); margin: 4px 0 8px; font-weight: 700; }
+.ed-canvas-wrap { overflow: auto; max-width: 100%; }
+.ed-canvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  border: 3px solid;
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+}
+.ed-help { color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
+.ed-group h4 { margin: 8px 0 6px; font-size: 0.85rem; color: var(--text); font-weight: 700; }
+.ed-tools { display: flex; flex-wrap: wrap; gap: 3px; }
+.ed-tool {
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+}
+.ed-tool.current {
+  border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+  box-shadow: none;
+  background: var(--well);
+  outline: 1px dotted var(--text);
+  outline-offset: -5px;
+}
+.ed-icon { display: block; }
+@media (max-width: 1000px) {
+  .ed-body { grid-template-columns: 1fr; }
+  .ed-levels { max-height: 160px; }
+}
+@media (max-width: 1312px) {
+  .editor-screen { margin: 0; border-left: 0; border-right: 0; }
+}
+
+.copy-box {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+}
+
+/* Your character */
+.look-panel {
+  margin: 10px auto 4px;
+  max-width: 420px;
+  text-align: left;
+  border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi);
+  padding: 4px 10px;
+}
+.look-panel summary { cursor: pointer; font-size: 0.92rem; padding: 3px 0; font-weight: 700; }
+.look-body { display: flex; align-items: center; gap: 14px; padding: 8px 0 6px; }
+.look-preview { flex: none; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.look-choices { display: flex; flex-direction: column; gap: 10px; }
+.look-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.look-gender { padding: 3px 10px; font-size: 0.9rem; }
+.look-gender[aria-pressed="true"] { background: var(--select); color: var(--select-text); border-color: var(--lo) var(--hi) var(--hi) var(--lo); box-shadow: none; }
+.look-skin { width: 28px; height: 28px; padding: 0; border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); border-radius: 0; }
+.look-skin[aria-pressed="true"] { border-color: var(--lo) var(--hi) var(--hi) var(--lo); outline: 2px solid var(--select); outline-offset: 1px; }
